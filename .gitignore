@@ -1,0 +1,23 @@
+# Archives & datasets
+*.zip
+*.rar
+*.7z
+*.csv
+*.xlsx
+
+# ML / model files
+*.h5
+*.pt
+*.pkl
+
+# Media
+*.mp4
+*.avi
+
+# Python
+__pycache__/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

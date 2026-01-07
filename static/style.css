@@ -1,0 +1,44 @@
+body {
+    background: #0f172a;
+    font-family: Arial;
+    color: white;
+}
+
+.container {
+    width: 70%;
+    margin: auto;
+    padding-top: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+input,
+button {
+    margin-top: 10px;
+}
+
+button {
+    background: #22c55e;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: black;
+    border-radius: 5px;
+}
+
+pre {
+    background: black;
+    padding: 10px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}

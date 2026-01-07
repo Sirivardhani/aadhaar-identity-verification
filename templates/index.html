@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Aadhaar Fraud Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Aadhaar Identity Verification System</h1>
+
+        <div class="card">
+            <h2>Aadhaar Document Analysis</h2>
+            <input type="file" id="aadhaarFile">
+            <button onclick="analyzeAadhaar()">Analyze Aadhaar</button>
+            <pre id="aadhaarResult"></pre>
+        </div>
+
+        <div class="card">
+            <h2>QR Code Decoder</h2>
+            <input type="file" id="qrFile">
+            <button onclick="decodeQR()">Decode QR</button>
+            <pre id="qrResult"></pre>
+        </div>
+    </div>
+
+    <script>
+        async function analyzeAadhaar() {
+            const fileInput = document.getElementById("aadhaarFile");
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            const response = await fetch("/verify-aadhaar", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            document.getElementById("aadhaarResult").innerText = data.result;
+        }
+
+        async function decodeQR() {
+            const fileInput = document.getElementById("qrFile");
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            const response = await fetch("/decode-qr", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            document.getElementById("qrResult").innerText = data.qr_data;
+        }
+    </script>
+</body>
+
+</html>
